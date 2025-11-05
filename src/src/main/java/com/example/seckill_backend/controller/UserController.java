@@ -39,4 +39,11 @@ public class UserController {
             return "登录失败：" + e.getMessage();
         }
     }
+    /**
+     * 获取用户个人信息
+     */
+    @GetMapping("/profile")
+    public User getUserProfile(@RequestParam String username) {
+        return userService.getUserByUsername(username);
+}
 }
